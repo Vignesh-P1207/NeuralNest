@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    @apply bg-base text-white font-space min-h-screen m-0 p-0 overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .tech-grid {
+    background-image: linear-gradient(#1A1530 1px, transparent 1px),
+                      linear-gradient(90deg, #1A1530 1px, transparent 1px);
+    background-size: 18px 18px;
+    opacity: 0.4;
+  }
+
+  .radial-glow {
+    background: radial-gradient(ellipse at 50% 0%, rgba(201, 162, 77, 0.07), transparent 60%);
+  }
+
+  .gradient-border-gold-magenta-cyan {
+    position: relative;
+    background: linear-gradient(135deg, #C9A24D, #E94BD4, #2EE6D6);
+    padding: 1px;
+  }
+
+  .gradient-border-inner {
+    background: #0F0B17;
+    height: 100%;
+    width: 100%;
+  }
+
+  .pulse-scan {
+    animation: scanPulse 2s infinite;
+  }
+}
+
+@keyframes scanPulse {
+  0% { box-shadow: 0 0 0 0 rgba(46, 230, 214, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(46, 230, 214, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(46, 230, 214, 0); }
+}
+
+@keyframes travelingPulse {
+  0% { opacity: 0; stroke-dashoffset: 20; }
+  50% { opacity: 1; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
+}
